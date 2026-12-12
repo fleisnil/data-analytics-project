@@ -281,3 +281,4 @@ archived_at_utc,ojp_file,ojp_rows,ojp_cities,ojp_stations,weather_file,weather_r
 2026-12-10T08:14:21+00:00,ojp_snapshot_20261210_081406.csv,477,8,16,weather_snapshot_20261210_081415.csv,8,8
 2026-12-11T01:58:12+00:00,ojp_snapshot_20261211_015758.csv,479,8,16,weather_snapshot_20261211_015806.csv,8,8
 2026-12-11T18:00:17+00:00,ojp_snapshot_20261211_180007.csv,477,8,16,weather_snapshot_20261211_180014.csv,8,8
+2026-12-12T09:26:02+00:00,ojp_snapshot_20261212_092551.csv,478,8,16,weather_snapshot_20261212_092558.csv,8,8
