@@ -1,0 +1,2 @@
+primary_metric,selected_by,best_model,best_mae,baseline_mae,mae_improvement_vs_baseline_pct,beats_baseline,development_mae
+MAE,expanding_development_dates,gradient_boosting_mae,0.5757,0.6325,8.980237154150192,True,0.5899195258717158

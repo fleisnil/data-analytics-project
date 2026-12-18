@@ -1,0 +1,10 @@
+feature
+predicted_delay_minutes
+hour_sin
+hour_cos
+temperature_c
+precipitation_mm_10min
+relative_humidity_pct
+wind_speed_kmh_10min
+wind_gust_kmh
+station_pressure_hpa

@@ -22,6 +22,16 @@ import model_regression
 class RegressionModelTest(
     unittest.TestCase
 ):
+    def test_mixed_precision_keeps_all_valid_collection_times(self):
+        data = pd.DataFrame({
+            "collection_timestamp": ["2026-11-30 13:23:45.123000+00:00",
+                                     "2026-11-30 13:23:45+00:00", "bad"],
+            "predicted_delay_minutes": [0.2, 0.5, 1.0],
+            "city": ["Bern"] * 3,
+        })
+        prepared, _, _ = model_regression.prepare_dataset(data)
+        self.assertEqual(prepared["predicted_delay_minutes"].tolist(), [0.2, 0.5])
+
     def make_dataset(
         self,
     ) -> pd.DataFrame:

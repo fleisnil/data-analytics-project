@@ -1,337 +1,79 @@
-# Swiss Public Transport Delays
+# Swiss public transport delays
 
-Data Analytics project about public-transport delay patterns in Switzerland.
+**Group 34 · Colin Horat, Nils Fleisch and Dejan Rajkovic**
 
-## Research question
+[Public repository](https://github.com/fleisnil/data-analytics-project) · [Executed final notebook](notebooks/01_Final_Analysis.ipynb) · [AI usage](docs/ai_usage.md)
 
-**Which operational, temporal and weather-related factors are associated with public transport delays in Switzerland, and how do these associations differ across regions and transport modes?**
+[Analysis report and 20 charts](docs/group_34/results/analysis_summary.md) · [Presentation PDF](docs/group_34/presentation_group_34.pdf) · [Recording guide](docs/group_34/Recording_guide_group_34.md) · [VS Code slides](docs/group_34/VS_Code/01_Presentation.ipynb)
 
-The project uses observational data. We therefore describe **associations**, not causal effects.
+Open [Group_34.code-workspace](docs/group_34/Group_34.code-workspace) in VS Code after cloning. The published tables, plots, predictions and cluster assignments in [the frozen results](docs/group_34/results/) stay unchanged when you run a fresh analysis in `results/`. The archived manifest records the original run, including local databases and fitted models that you can rebuild using the instructions below.
 
-## Current scope
+Which operational, temporal and weather factors are associated with estimated departure delays, and how do patterns differ across eight Swiss hubs, transport modes and times of day?
 
-Eight Swiss transport hubs are observed:
+## Findings from the 17 December 2026 freeze
 
-- Zürich
-- Bern
-- Basel
-- Luzern
-- St. Gallen
-- Lausanne
-- Genève
-- Lugano
+Across 27,758 selected journey–stop observations the median estimate was 0.20 minutes late. Just 370 estimates reached five minutes. Buses averaged 1.04 minutes during the evening peak versus 0.52 in daytime. Rail averaged about 0.66 in both windows. The selected stops and uneven coverage limit generalisation.
 
-For every region the OJP collector observes one rail stop and one nearby local-public-transport stop. This gives 16 OJP observation points covering rail, bus, tram and metro services.
+| Later dates, 2–17 December | MAE (min) | RMSE (min) | R² |
+|---|---:|---:|---:|
+| Training median | 0.6325 | 1.596 | −0.086 |
+| Median by hub, mode and period | 0.5832 | 1.576 | −0.059 |
+| Linear regression | 0.6466 | 1.490 | 0.052 |
+| Random forest | 0.6789 | 1.466 | 0.083 |
+| Forest excluding weather | 0.6494 | 1.463 | 0.086 |
+| Gradient boosting | 0.5757 | 1.585 | −0.072 |
 
-Weather is collected from nearby MeteoSwiss SwissMetNet stations for the same eight regions.
+Boosting reduced mean absolute error by 3.41 seconds relative to the overall median and only 0.45 seconds relative to the grouped median. Large misses remain. Negative R² means squared error exceeds that of predicting the test-set mean. Adding weather increased forest MAE by 0.0295 minutes on the same rows. These results describe the OJP estimate available before departure. Actual punctuality, causal effects and network-wide rankings are outside the study.
 
-## Data sources
+## Open the submission in VS Code
 
-### 1. Open Journey Planner (OJP 2.0)
+Open the folder containing this README. The submitted ZIP includes all inputs and generated outputs. The public code checkout needs the archive and a run to regenerate the ignored outputs. Use the Python and Jupyter extensions and [uv](https://docs.astral.sh/uv/getting-started/installation/). Choose **Terminal → Run Task** for each action.
 
-Source: Open Transport Data Switzerland.
-
-`src/collect_all_stations.py` queries the selected public-transport stops and stores:
-
-- raw XML responses
-- one combined CSV snapshot per run
-- scheduled and estimated departure timestamps
-- transport mode, line, origin/destination and platform information
-- derived temporal variables
-
-Important semantic note: OJP `EstimatedTime` is a real-time estimate. The derived column `predicted_delay_minutes` must therefore not be presented as a final realised delay unless a later methodology establishes that interpretation.
-
-Missing `EstimatedTime` remains missing and is **not** converted to zero delay.
-
-### 2. MeteoSwiss SwissMetNet
-
-Source: MeteoSwiss Open Data.
-
-`src/collect_weather.py` downloads the current 10-minute measurements from the automatic SwissMetNet stations and keeps the latest available reading for each project region.
-
-Weather variables currently include:
-
-- air temperature
-- 10-minute precipitation
-- relative humidity
-- 10-minute mean wind speed
-- wind gust
-- station pressure
-
-MeteoSwiss reference timestamps are UTC.
-
-## Project structure
-
-```text
-.
-├── 01_pilot_ojp_final_clean.ipynb
-├── README.md
-├── requirements.txt
-├── src/
-│   ├── collect_all_stations.py
-│   ├── collect_weather.py
-│   ├── build_dataset.py
-│   └── database.py
-├── data/
-│   ├── raw/
-│   │   ├── ojp/
-│   │   └── weather/
-│   ├── interim/
-│   │   ├── ojp_snapshots/
-│   │   └── weather_snapshots/
-│   └── processed/
-├── notebooks/
-├── sql/
-│   ├── schema.sql
-│   └── analysis_queries.sql
-├── results/
-│   ├── figures/
-│   ├── tables/
-│   └── model/
-└── docs/
-    ├── ai_usage.md
-    ├── data_dictionary.md
-    └── methodology.md
-```
-
-Generated raw/interim data are ignored by Git to prevent the repository from growing continuously. Small samples can be committed deliberately when needed for reproducibility.
-
-## Start in VS Code without typing commands
-
-Open the **main checkout itself** (the folder containing this README and
-`pyproject.toml`). Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
-and restart VS Code if it was already open. Use **Terminal → Run Task…**:
-
-| Task | What happens |
+| Action | Purpose |
 |---|---|
-| **Projekt einrichten** | Creates the Python 3.12 environment from the committed lockfile. |
-| **Projekt testen** (Ctrl+Shift+B) | Runs the unit tests and Ruff. No archived data or API token is needed. |
-| **Daten von GitHub holen** | Copies the group's already collected snapshots from the repository's archive branch. Internet and repository access are required, but no live API is contacted. |
-| **Startbereitschaft prüfen** | Checks local transport, weather, SQL and geographic inputs without changing results. |
-| **Analyse starten** | Runs dataset integration, SQLite, DuckDB, EDA, statistics, regression, clustering, geography and result synthesis using local inputs only. Regenerates results; preserve prior outputs separately if needed. |
-| **Ergebnisse prüfen** | Checks the input, code and output hashes recorded for the last completed run. It does not grade the data or verify scientific conclusions. |
+| **Projekt einrichten** | Install the locked environment including the notebook kernel. Select Python from .venv in the notebook. |
+| **Ergebnisse prüfen** | Validate 591 input, 18 code and 71 output hashes for the supplied run. No network or token required. |
+| **Projekt testen** | Run all unit tests plus Ruff. Ctrl+Shift+B also runs this task. Negative tests deliberately print missing-file and unsafe-path examples. |
+| **Startbereitschaft prüfen** | Check the local snapshots, SQL and reference files. |
+| **Analyse starten** | Rebuild the databases, charts, tables and models from local files. This replaces the prior results. |
+| **Daten von GitHub holen** | Fetch the latest archive for a new study. This can change the sample. Skip it for the submitted run. |
 
-On a new checkout, run **Projekt einrichten → Daten von GitHub holen → Analyse
-starten**. Then open `results/analysis_summary.md` and press **Ctrl+Shift+V**
-for the results, a gallery of the current run's charts and links to the
-detailed analyses. A full run takes several minutes, depending on the machine
-and the archive size. No task runs automatically.
+Open **notebooks/01_Final_Analysis.ipynb**. The saved outputs are ready to present. Run All replays the integration and verifies the SQL joins, statistics and model errors. Set `REBUILD = True` to execute the full pipeline inside the notebook. The notebook checks the frozen sample before displaying dated conclusions. An older pilot at the repository root is retained for provenance. Historical notes in docs/current_findings.md describe an earlier sample.
 
-Terminal equivalents from the repository root:
+## Rebuild the submission from a clean checkout
 
-```powershell
-uv sync --locked
-uv run --frozen python -m src.project_workflow test
-uv run --frozen python -m src.project_workflow sync
+Use the submitted source files, or a revision containing these changes. Start with empty snapshot directories except for the tracked pilot. Sync copies files and does not remove later snapshots. Use a separate folder for ongoing data collection.
+
+```sh
+uv sync --frozen
+git fetch origin data-collection
+uv run --frozen python -m src.project_workflow sync --ref fa0c53af8566b9f19a48c6c50b03a41ec2c981cd
 uv run --frozen python -m src.project_workflow doctor
+uv run --frozen python -m src.project_workflow test
 uv run --frozen python -m src.project_workflow run
 uv run --frozen python -m src.project_workflow verify
 ```
 
-To run the pilot notebook in VS Code, select this checkout's `.venv` kernel.
-The notebook is not part of the local analysis task. The scheduled collection
-workflow and its separate `requirements.txt` remain unchanged.
+For the extracted materials ZIP, omit Git and sync. File hashes describe the exact local run. A fresh fit can produce different binary hashes. Verification uses the newly generated manifest. Only load joblib files from a trusted source. The notebook checks exported predictions without deserialising models.
 
-## Running the collectors
+## Collection and integration
 
-Install dependencies:
+- [OJP 2.0](https://api.opentransportdata.swiss/ojp20) returns estimated and scheduled departures. The team queried one rail stop and one local stop per hub. [SwissMetNet](https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/) supplies ten-minute station observations. [Hub coordinates](data/reference/hub_coordinates.csv) identify the selected WGS84 reference stops.
+- The collection workflow targets minutes 07 and 37 each hour. Delays and gaps occur. The [archive revision](https://github.com/fleisnil/data-analytics-project/tree/fa0c53af8566b9f19a48c6c50b03a41ec2c981cd) has 293 transport files including the pilot and 292 weather files. The selected observations span 80 local collection dates from 22 September through 17 December 2026.
+- Of 138,454 rows, 104,766 have a live estimate and 27,867 have one inside the 5–15 minute window. Choose the row closest to ten minutes per operating day, journey reference and station. This removes another 109 rows. Missing estimates never count as on time. The cancellation field is empty in this sample.
+- Match the latest same-city weather timestamp at or before OJP collection within 30 minutes in UTC. Of 2,332 unique weather readings, many serve multiple departures. The left join keeps all 27,758 departures, 26,388 matched and 1,370 unmatched. Reference timestamps cannot confirm when a measurement was published. Scheduled hours and collection dates use Europe/Zurich.
+- **New collection only.** Supply `OJP_API_TOKEN` via the process environment or GitHub Actions secrets. Run `uv run python src/collect_all_stations.py` and `uv run python src/collect_weather.py` in a separate collection checkout. The scheduled workflow archives snapshots on data-collection. Keep credentials out of files, notebooks, logs and screenshots.
 
-```bash
-pip install -r requirements.txt
-```
+## Analysis and evidence
 
-Run the OJP collector:
+| Location | What to inspect |
+|---|---|
+| src/build_dataset.py and results/tables/data_integration_report.csv | Row accounting and timing constraints |
+| sql/ and data/database/ | SQLite and DuckDB views, grouped queries from Python and read-only cross-checks |
+| results/figures/01–11 and 20 | Distributions, sample balance, weather, time trends and hub geography |
+| results/tables/stats_*.csv | Kruskal–Wallis, chi-square, Spearman, Mann–Whitney and threshold sensitivity |
+| results/tables/model_*.csv and results/model/ | Three expanding development windows on 24,646 rows, predictions for 3,112 later rows, subgroup errors, permutation importance and 2,000 paired date bootstrap replicates |
+| results/figures/17–19 | Standardised k-means with cyclic hour, weather and delay. Silhouette selected two overlapping profiles. Delay is included, so this is exploratory. |
+| results/analysis_summary.md and results/run_manifest.json | Generated report and file provenance |
 
-```bash
-python src/collect_all_stations.py
-```
-
-For unattended OJP collection, set the API token as environment variable:
-
-```bash
-export OJP_API_TOKEN="..."
-python src/collect_all_stations.py
-```
-
-Run the MeteoSwiss collector:
-
-```bash
-python src/collect_weather.py
-```
-
-MeteoSwiss Open Data does not require the OJP token.
-
-Sync the persisted collection data from the `data-collection` branch:
-
-```bash
-python src/sync_collection_data.py
-```
-
-This fetches the latest `data-collection` branch and copies all archived OJP/weather snapshots into the ignored local `data/interim/` folders without switching away from `main`.
-
-Then build the integrated OJP + weather dataset:
-
-```bash
-python src/build_dataset.py
-```
-
-Build and validate the SQLite database:
-
-```bash
-python src/database.py
-```
-
-Build the additional DuckDB analytical database:
-
-```bash
-python src/database_duckdb.py
-```
-
-Generate the reproducible EDA tables and visualisations:
-
-```bash
-python src/eda.py
-```
-
-Run the inferential statistics and threshold checks:
-
-```bash
-python src/statistics_analysis.py
-```
-
-Run k-means clustering:
-
-```bash
-python src/clustering.py
-```
-
-Train and evaluate the regression models:
-
-```bash
-python src/model_regression.py
-```
-
-Build the presentation-ready result summary and comparison figure:
-
-```bash
-python src/geographic_analysis.py
-python src/final_results.py
-```
-
-This creates a compact MAE-improvement figure by region and transport mode, a final key-findings table and a generated Markdown summary for the presentation.
-
-The modelling script compares a median baseline, linear regression, random forest and an MAE-optimised gradient boosting regressor. It holds out later complete Swiss-local collection dates where possible and never splits known collection batches. Up to three expanding windows inside the earlier development data choose the model by MAE. When these windows are unavailable, the median is the default rather than choosing from holdout scores. Additional benchmarks compare a training-only city/mode/time-of-day median and the same random forest with and without weather. The report includes MAE, RMSE, R², signed bias, tail error, subgroup checks and paired date-bootstrap intervals when enough test dates are available. See [methodology](docs/methodology.md).
-
-The statistics script writes reproducible CSV tables to `results/tables/`. It includes Spearman weather correlations with p-values, Kruskal-Wallis group comparisons with effect sizes, Chi-square tests with assumption checks, a wet-vs-dry comparison and delay-threshold class-balance sensitivity.
-
-The EDA script creates descriptive CSV tables in `results/tables/` and PNG figures in `results/figures/`. These outputs are regenerated from the current analysis dataset and remain ignored by Git.
-
-This creates `data/database/transport_weather.sqlite` locally and executes the documented SQL queries from `sql/analysis_queries.sql`. The SQLite file and generated result CSVs are reproducible outputs and are not committed to Git.
-
-Run the SQLite unit test:
-
-```bash
-python -m unittest tests/test_database.py -v
-```
-
-### SQLite structure
-
-The database contains:
-
-- `transport_observations` — one selected 5–15 minute pre-departure observation per journey/stop
-- `weather_observations` — deduplicated MeteoSwiss 10-minute measurements
-- `stations` — OJP and MeteoSwiss station metadata
-- `transport_weather_joined` — SQL view joining OJP and MeteoSwiss by city and the latest non-future weather timestamp within 30 minutes
-
-The SQL queries include row counts, city/mode delay summaries, weather-join quality, delay summaries with weather, and hourly delay summaries.
-
-## Automated collection
-
-GitHub Actions runs `.github/workflows/collect_data.yml` every 30 minutes at minute 7 and 37. It collects OJP and MeteoSwiss data and commits only the compact CSV snapshots to the separate `data-collection` branch.
-
-For analysis on `main`, use:
-
-```bash
-python src/sync_collection_data.py
-python src/build_dataset.py
-python src/database.py
-python src/database_duckdb.py
-python src/eda.py
-python src/statistics_analysis.py
-python src/model_regression.py
-python src/clustering.py
-python src/geographic_analysis.py
-python src/final_results.py
-```
-
-The sync script does not switch branches and does not commit data to `main`.
-
-## Planned analytics pipeline
-
-1. Collect OJP and weather snapshots over multiple weeks.
-2. Build one clean analysis dataset.
-3. Select a consistent pre-departure observation per journey/stop to avoid repeated snapshots dominating the analysis.
-4. Join public-transport and weather data by region and nearest timestamp, while documenting unmatched records and time differences.
-5. Store/query the data with SQLite from Python.
-6. Perform non-graphical and graphical exploratory data analysis.
-7. Compare delay patterns across regions, transport modes, weekdays and time periods.
-8. Run statistical tests where appropriate.
-9. Build and evaluate regression models for `predicted_delay_minutes` using a chronological test set.
-10. Compare model performance and feature importance across regions and transport modes, and interpret results in relation to the research question.
-11. Keep classification as an optional extension only if a delay threshold can be justified without an unusably imbalanced target.
-
-### Current EDA outputs
-
-The EDA code currently generates:
-
-- overall row/date/mode/delay summary
-- missing-value table
-- city × transport-mode summary
-- hourly summary
-- weather-variable summary
-- predicted-delay histogram
-- delay rate by transport mode
-- average delay by city/region
-- boxplots by transport mode
-- weekday × region heatmap
-- hourly delay pattern
-- temperature vs delay
-- precipitation vs delay
-- collection coverage over time
-- daily average delay
-- sample-balance plot by city and mode
-
-All current EDA results are descriptive and provisional while automated collection is still running.
-
-## Planned visualisations
-
-Core visualisations will include:
-
-- delay distribution
-- delay rate by transport mode
-- city/region comparison
-- boxplots by mode and region
-- weekday × region heatmap
-- hourly delay pattern
-- weather vs delay plots
-- collection-period time series
-- regression model MAE comparison
-- best-model feature importance
-- MAE improvement vs baseline by region and transport mode
-
-A geographic hub-level map is implemented as a bonus analysis.
-
-## Reproducibility and AI use
-
-Important data-processing decisions, limitations and join logic are documented in `docs/methodology.md`.
-
-AI-assisted work, including failed approaches and validation steps, is documented in `docs/ai_usage.md`.
-
-
-## Implemented bonus analyses
-
-- **DuckDB analytical database:** `src/database_duckdb.py` loads OJP and MeteoSwiss as independent tables, performs the cross-source time-aware join in SQL, and executes joins/aggregations from Python.
-- **K-means clustering:** `src/clustering.py` standardizes delay, cyclical time-of-day and weather variables, compares k=2..6 with silhouette score, profiles the chosen clusters and creates PCA/silhouette figures.
-- **Geographic analysis:** `src/geographic_analysis.py` combines WGS84 coordinates for the eight sampled central hubs with delay summaries and creates a geographic bubble map.
-
-Generated outputs remain reproducible and are ignored by Git.
+The legacy variable `predicted_delay_minutes` and the prediction export's `actual_delay` refer to OJP estimated departure minus scheduled departure. Weather tests use city–measurement groups to limit repeated readings. Dependence between batches, multiple tests and unequal service mixes limit interpretation. See [methodology](docs/methodology.md) and the [data dictionary](docs/data_dictionary.md) for background. The executed notebook documents the final run.

@@ -1,0 +1,2 @@
+test,comparison,wet_groups,dry_groups,wet_mean_delay_min,dry_mean_delay_min,statistic,p_value
+Mann-Whitney U,wet_vs_dry_city_weather_groups,173,1710,0.682883,0.594897,150406.5,0.7147246290816551

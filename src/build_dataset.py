@@ -116,6 +116,7 @@ def load_ojp_snapshots() -> pd.DataFrame:
         if column in df.columns:
             df[column] = pd.to_datetime(
                 df[column],
+                format="ISO8601",
                 utc=True,
                 errors="coerce",
             )
@@ -306,6 +307,7 @@ def _load_weather_snapshot_measurements() -> list[pd.DataFrame]:
 
         df["reference_timestamp"] = pd.to_datetime(
             df["reference_timestamp"],
+            format="ISO8601",
             utc=True,
             errors="coerce",
         )
@@ -438,9 +440,7 @@ def join_transport_weather(
         right_on="reference_timestamp",
         by="city",
         direction="backward",
-        tolerance=pd.Timedelta(
-            minutes=WEATHER_TOLERANCE_MINUTES
-        ),
+        tolerance=pd.Timedelta(f"{WEATHER_TOLERANCE_MINUTES}min"),
     )
 
     joined["weather_matched"] = (

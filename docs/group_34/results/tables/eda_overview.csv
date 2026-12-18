@@ -1,0 +1,13 @@
+metric,value
+rows,27758
+cities,8
+transport_modes,3
+date_min,2026-09-22
+date_max,2026-12-17
+delay_mean_min,0.594
+delay_median_min,0.2
+delay_p90_min,1.5
+delay_max_min,42.4
+negative_delay_share_pct,4.42
+delayed_5min_share_pct,1.33
+weather_match_rate_pct,95.06

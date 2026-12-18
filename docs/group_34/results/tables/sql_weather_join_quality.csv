@@ -1,0 +1,9 @@
+city,transport_observations,weather_matches,weather_match_rate_pct,avg_weather_gap_min,max_weather_gap_min
+Basel,3784,3598,95.1,15.65,28.4
+Bern,4847,4651,96.0,15.72,28.4
+Genève,3581,3419,95.5,16.29,29.7
+Lausanne,2248,2144,95.4,16.29,29.69
+Lugano,1035,978,94.5,16.34,29.7
+Luzern,3806,3645,95.8,16.3,29.67
+St. Gallen,3978,3780,95.0,16.31,29.68
+Zürich,4479,4173,93.2,16.38,29.65

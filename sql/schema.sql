@@ -56,10 +56,10 @@ LEFT JOIN weather_observations AS w
         FROM weather_observations AS w2
         WHERE w2.city = t.city
           AND w2.reference_timestamp <= t.collection_timestamp
-          AND (
+          AND ROUND((
               julianday(t.collection_timestamp)
               - julianday(w2.reference_timestamp)
-          ) * 24.0 * 60.0 <= 30.0
+          ) * 86400.0, 3) <= 1800.0
         ORDER BY w2.reference_timestamp DESC
         LIMIT 1
     );

@@ -2,6 +2,16 @@
 
 This document records meaningful AI assistance, including failures and corrections. It is intended to support the required reflection on AI use in the Data Analytics project.
 
+## 2026-12-17 — Final analysis, verification and video preparation
+
+**Tools and scope.** OpenAI ChatGPT and Codex assisted with the analysis design, Python and SQL changes, automated tests, notebook, explanations, PDF slide layout and speaking cues. The group collected the underlying observations through OJP and MeteoSwiss. The slides use the project outputs. The presenters must be able to explain the decisions and limitations.
+
+**What helped.** Automation made it possible to replay the whole workflow and compare each city and mode across pandas, SQLite and DuckDB. Recalculating the scores from exported predictions revealed how small the gain over a grouped median was. This provides context for the larger percentage improvement over the global median.
+
+**What went wrong.** A first full run passed the existing tests but lost five valid rows during regression preprocessing. ISO timestamps with and without fractional seconds were mixed. Explicit ISO parsing restored the five rows. DuckDB counted minute boundaries instead of elapsed minutes. The corrected query uses elapsed seconds. Two new regression tests cover these cases. In the notebook, averaging identical rainfall values introduced tiny floating-point differences in tied ranks. Taking the single station reading per city and reference time reproduced the pipeline statistic.
+
+**Communication risks.** Earlier plots could be mistaken for realised delay and older samples produced different rankings. We labelled the target as an estimate, froze one archive and distinguished statistical association from predictive performance. The recording should cover the API request failure documented below, the five-row discrepancy and how each correction was checked. AI cannot verify that a weather reading was published at its measurement time or that these hubs represent Switzerland.
+
 ## 2026-11-09 — Port reusable improvements from colin to main
 
 **AI contribution:** Adapted the click-to-run workflow, locked environment,

@@ -151,10 +151,10 @@ def build_geographic_delay_figure(summary):
     )
     ax.margins(x=.12, y=.13)
     cb = fig.colorbar(sc, ax=ax, pad=.04)
-    cb.set_label("Mean predicted delay (minutes)")
+    cb.set_label("Mean estimated departure delay (minutes)")
     ax.set_xlabel("Longitude (WGS84)")
     ax.set_ylabel("Latitude (WGS84)")
-    ax.set_title("Geographic pattern of predicted public-transport delay")
+    ax.set_title("Mean estimated departure delay at eight Swiss hubs")
     ax.grid(alpha=.25)
     ax.set_axisbelow(True)
     fig.text(.5, .015, "Bubble size = selected observations; points = sampled central hubs.",

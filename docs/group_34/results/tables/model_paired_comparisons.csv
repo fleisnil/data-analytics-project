@@ -1,0 +1,7 @@
+model,reference,metric,difference,ci_low,ci_high,test_dates,observations,status
+gradient_boosting_mae,group_median,mae,-0.007484795341981201,-0.014659252444873793,-3.3889966465695126e-05,16,3112,evaluated
+gradient_boosting_mae,group_median,rmse,0.00955680843272777,-0.0017117191355093375,0.02531291184230735,16,3112,evaluated
+gradient_boosting_mae,median_baseline,mae,-0.05676178762989898,-0.06407822156973937,-0.04982293053517476,16,3112,evaluated
+gradient_boosting_mae,median_baseline,rmse,-0.010422216613560797,-0.01740675995114125,-0.0018282780852432628,16,3112,evaluated
+random_forest,random_forest_no_weather,mae,0.029518894285420344,0.006709066399075546,0.05154042019002115,16,3112,evaluated
+random_forest,random_forest_no_weather,rmse,0.002573110777521981,-0.030913367089934085,0.05063938611611845,16,3112,evaluated

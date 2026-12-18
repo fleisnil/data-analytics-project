@@ -1,0 +1,7 @@
+variable,observations,mean,median,min,max,std
+temperature_c,26367,8.789,8.8,-4.6,23.5,5.296
+precipitation_mm_10min,26349,0.023,0.0,0.0,1.4,0.094
+relative_humidity_pct,26367,83.372,85.9,20.2,100.0,12.188
+wind_speed_kmh_10min,26368,6.439,4.7,0.0,46.8,5.53
+wind_gust_kmh,26368,12.203,9.0,0.0,84.6,10.236
+station_pressure_hpa,26367,960.544,961.8,906.3,1000.8,18.22

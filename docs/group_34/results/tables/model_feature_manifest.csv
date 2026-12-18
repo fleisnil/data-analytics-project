@@ -1,0 +1,27 @@
+feature,type,used,reason
+city,categorical,True,Core operational/temporal feature.
+transport_mode,categorical,True,Core operational/temporal feature.
+station_type,categorical,True,Core operational/temporal feature.
+product_category,categorical,True,Core operational/temporal feature.
+weekday,categorical,True,Core operational/temporal feature.
+hour,numeric,True,Core temporal/weather feature.
+weekend,numeric,True,Core temporal/weather feature.
+temperature_c,numeric,True,Core temporal/weather feature.
+precipitation_mm_10min,numeric,True,Core temporal/weather feature.
+relative_humidity_pct,numeric,True,Core temporal/weather feature.
+wind_speed_kmh_10min,numeric,True,Core temporal/weather feature.
+wind_gust_kmh,numeric,True,Core temporal/weather feature.
+station_pressure_hpa,numeric,True,Core temporal/weather feature.
+predicted_delay_minutes,excluded,False,Target variable.
+estimated_departure,excluded,False,Direct source of the target; using it would be target leakage.
+is_predicted_delayed_5min,excluded,False,Derived directly from the regression target.
+has_realtime,excluded,False,Target availability indicator rather than an explanatory factor.
+minutes_until_departure,excluded,False,Used to define the 5-15 minute observation window; excluded from the explanatory feature set.
+collection_timestamp,excluded,False,"Used for chronological splitting, not as a predictor."
+scheduled_departure,excluded,False,Raw timestamp is represented by hour/weekday instead.
+journey_ref,excluded,False,High-cardinality journey identifier; excluded to avoid memorisation.
+batch_id,excluded,False,Collection-run identifier; used only to keep batches together in the time split.
+line,excluded,False,High-cardinality service identifier; excluded from the core model.
+public_code,excluded,False,Service identifier; excluded from the core model.
+train_number,excluded,False,Service identifier; excluded from the core model.
+weather_time_gap_minutes,excluded,False,Join-quality diagnostic rather than a substantive predictor.

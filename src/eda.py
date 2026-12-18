@@ -78,6 +78,7 @@ def load_analysis_dataset(
         if column in df.columns:
             df[column] = pd.to_datetime(
                 df[column],
+                format="ISO8601",
                 utc=True,
                 errors="coerce",
             )
@@ -517,10 +518,10 @@ def plot_delay_distribution(
         linestyle="--",
         linewidth=1.5,
     )
-    plt.xlabel("Predicted delay (minutes)")
+    plt.xlabel("Estimated departure delay (minutes)")
     plt.ylabel("Observations")
     plt.title(
-        "Distribution of predicted departure delay\n"
+        "Distribution of estimated departure delay\n"
         "Dashed line = provisional 5-minute threshold"
     )
     _save_current_figure(
@@ -553,10 +554,10 @@ def plot_delay_rate_by_mode(
     rates.plot(kind="bar")
     plt.xlabel("Transport mode")
     plt.ylabel(
-        "Share with predicted delay ≥ 5 min (%)"
+        "Share with estimated departure delay ≥ 5 min (%)"
     )
     plt.title(
-        "Predicted delay rate by transport mode"
+        "Estimated departure delay rate by transport mode"
     )
     plt.xticks(rotation=0)
     _save_current_figure(
@@ -580,12 +581,12 @@ def plot_average_delay_by_city(
 
     plt.figure(figsize=(9, 5))
     values.plot(kind="bar")
-    plt.xlabel("Region / city")
+    plt.xlabel("Sampled hub")
     plt.ylabel(
-        "Average predicted delay (minutes)"
+        "Average estimated departure delay (minutes)"
     )
     plt.title(
-        "Average predicted departure delay by region"
+        "Average estimated departure delay by hub"
     )
     plt.xticks(
         rotation=35,
@@ -624,9 +625,9 @@ def plot_delay_boxplot_by_mode(
         showfliers=True,
     )
     plt.xlabel("Transport mode")
-    plt.ylabel("Predicted delay (minutes)")
+    plt.ylabel("Estimated departure delay (minutes)")
     plt.title(
-        "Predicted delay distribution by transport mode"
+        "Estimated departure delay distribution by transport mode"
     )
     _save_current_figure(
         output_dir,
@@ -688,7 +689,7 @@ def plot_weekday_city_heatmap(
     plt.colorbar(
         image,
         label=(
-            "Predicted delay ≥ 5 min (%)"
+            "Estimated departure delay ≥ 5 min (%)"
         ),
     )
     plt.xticks(
@@ -702,7 +703,7 @@ def plot_weekday_city_heatmap(
         pivot.index,
     )
     plt.title(
-        "Predicted delay rate by weekday and region"
+        "Estimated departure delay rate by weekday and hub"
     )
     _save_current_figure(
         output_dir,
@@ -744,10 +745,10 @@ def plot_hourly_delay_pattern(
         "Scheduled departure hour"
     )
     plt.ylabel(
-        "Average predicted delay (minutes)"
+        "Average estimated departure delay (minutes)"
     )
     plt.title(
-        "Hourly predicted-delay pattern by transport mode"
+        "Mean estimated departure delay by hour and mode"
     )
     plt.legend(title="Mode")
     _save_current_figure(
@@ -784,10 +785,10 @@ def plot_weather_relationship(
     )
     plt.xlabel(x_label)
     plt.ylabel(
-        "Predicted delay (minutes)"
+        "Estimated departure delay (minutes)"
     )
     plt.title(
-        f"{x_label} vs predicted departure delay"
+        f"{x_label} vs estimated departure delay"
     )
 
     if work[weather_column].nunique() < 2:
@@ -871,10 +872,10 @@ def plot_daily_delay(
     )
     plt.xlabel("Date")
     plt.ylabel(
-        "Average predicted delay (minutes)"
+        "Average estimated departure delay (minutes)"
     )
     plt.title(
-        "Average predicted delay over collection period"
+        "Average estimated departure delay over collection period"
     )
     plt.xticks(
         rotation=35,
@@ -907,12 +908,12 @@ def plot_sample_balance(
         kind="bar",
         ax=plt.gca(),
     )
-    plt.xlabel("Region / city")
+    plt.xlabel("Sampled hub")
     plt.ylabel(
         "Selected observations"
     )
     plt.title(
-        "Sample balance by region and transport mode"
+        "Sample balance by hub and transport mode"
     )
     plt.xticks(
         rotation=35,

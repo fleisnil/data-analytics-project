@@ -11,7 +11,7 @@ SELECT
     w.wind_speed_kmh_10min,
     w.wind_gust_kmh,
     w.station_pressure_hpa,
-    date_diff('minute', w.reference_timestamp, t.collection_timestamp)
+    round(epoch(t.collection_timestamp - w.reference_timestamp) / 60.0, 2)
       AS weather_time_gap_minutes
 FROM transport_observations AS t
 LEFT JOIN LATERAL (

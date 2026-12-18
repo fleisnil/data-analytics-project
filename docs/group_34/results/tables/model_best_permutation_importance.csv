@@ -1,0 +1,14 @@
+feature,importance_mae_increase,importance_std
+transport_mode,0.03842,0.00231
+city,0.02361,0.00128
+product_category,0.01785,0.00106
+station_type,0.00634,0.00074
+weekday,0.0,0.0
+hour,0.0,0.0
+weekend,0.0,0.0
+temperature_c,0.0,0.0
+precipitation_mm_10min,0.0,0.0
+relative_humidity_pct,0.0,0.0
+wind_speed_kmh_10min,0.0,0.0
+wind_gust_kmh,0.0,0.0
+station_pressure_hpa,0.0,0.0

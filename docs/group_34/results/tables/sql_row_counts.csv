@@ -1,0 +1,5 @@
+table_name,rows
+transport_observations,27758
+weather_observations,2332
+stations,24
+transport_weather_joined,27758

@@ -14,7 +14,7 @@ QUERIES_PATH=Path("sql/duckdb_analysis_queries.sql")
 RESULTS_DIR=Path("results/tables")
 
 def _utc_naive(series):
-    return pd.to_datetime(series,utc=True,errors="coerce").dt.tz_convert(None)
+    return pd.to_datetime(series,format="ISO8601",utc=True,errors="coerce").dt.tz_convert(None)
 
 def prepare_transport(df):
     missing=[c for c in TRANSPORT_COLUMNS if c not in df.columns]

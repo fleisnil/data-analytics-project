@@ -152,6 +152,7 @@ def prepare_dataset(
 
     out[TIME_COLUMN] = pd.to_datetime(
         out[TIME_COLUMN],
+        format="ISO8601",
         utc=True,
         errors="coerce",
     )
@@ -702,13 +703,13 @@ def save_figures(
         linestyle="--",
     )
     plt.xlabel(
-        "Observed predicted delay (minutes)"
+        "OJP departure delay estimate (minutes)"
     )
     plt.ylabel(
         f"{best_model_name} prediction (minutes)"
     )
     plt.title(
-        "Selected model: predicted vs observed delay"
+        "Model predictions compared with OJP estimates"
     )
     plt.tight_layout()
     plt.savefig(
@@ -735,7 +736,7 @@ def save_figures(
         linestyle="--",
     )
     plt.xlabel(
-        "Residual = observed - predicted (minutes)"
+        "Residual = OJP estimate minus model prediction (minutes)"
     )
     plt.ylabel(
         "Test observations"

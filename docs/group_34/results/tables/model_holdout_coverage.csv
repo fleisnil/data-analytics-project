@@ -1,0 +1,59 @@
+feature,value,train_rows,test_rows,unseen_in_training
+city,Bern,4259,588,False
+city,Zürich,3966,513,False
+city,St. Gallen,3490,488,False
+city,Basel,3349,435,False
+city,Luzern,3382,424,False
+city,Genève,3249,332,False
+city,Lausanne,2031,217,False
+city,Lugano,920,115,False
+transport_mode,bus,11161,1411,False
+transport_mode,rail,8627,1118,False
+transport_mode,tram,4858,583,False
+day_period,off_peak,9373,1546,False
+day_period,daytime,7616,876,False
+day_period,morning_peak,3773,365,False
+day_period,evening_peak,3884,325,False
+station_id,ch:1:sloid:76646,2594,371,False
+station_id,ch:1:sloid:74095,2653,367,False
+station_id,ch:1:sloid:3000,2556,339,False
+station_id,ch:1:sloid:78143,2626,334,False
+station_id,ch:1:sloid:8450,2643,317,False
+station_id,ch:1:sloid:87057,2522,257,False
+station_id,ch:1:sloid:7000,1665,217,False
+station_id,ch:1:sloid:87348,1410,174,False
+station_id,ch:1:sloid:6302,837,121,False
+station_id,ch:1:sloid:92050,1088,114,False
+station_id,ch:1:sloid:5000,739,107,False
+station_id,ch:1:sloid:1120,943,103,False
+station_id,ch:1:sloid:10,723,101,False
+station_id,ch:1:sloid:1008,727,75,False
+station_id,ch:1:sloid:5380,483,60,False
+station_id,ch:1:sloid:5300,437,55,False
+station_type,local,16019,1994,False
+station_type,rail,8627,1118,False
+product_category,Bus,10991,1359,False
+product_category,Tram,4850,579,False
+product_category,S-Bahn,4227,545,False
+product_category,InterRegio,1189,177,False
+product_category,InterCity,987,117,False
+product_category,RegioExpress,760,99,False
+product_category,Regio,755,77,False
+product_category,Nachtbus,99,40,False
+product_category,<missing>,84,15,False
+product_category,Train Express Regional,68,13,False
+product_category,InterCityExpress,69,13,False
+product_category,Nacht-S-Bahn,63,10,False
+product_category,Voralpen-Express,54,9,False
+product_category,EuroCity,180,9,False
+product_category,Luzern-Interlaken Express,24,8,False
+product_category,Treno Gottardo,44,7,False
+product_category,Luzern-Engelberg Express,23,7,False
+product_category,Expressbus,32,6,False
+product_category,Sihltalbahn,0,4,True
+product_category,Alpenrhein-Express,22,4,False
+product_category,Train à grande vit.,49,4,False
+product_category,nightjet,7,3,False
+product_category,Uetlibergbahn,0,3,True
+product_category,TellBus,9,2,False
+product_category,Aare Linth,41,2,False

@@ -1,0 +1,41 @@
+cluster,city,transport_mode,observations,cluster_share_pct
+0,Luzern,bus,2717,11.91
+0,St. Gallen,bus,2461,10.78
+0,Zürich,rail,2261,9.91
+0,Basel,tram,1836,8.05
+0,Bern,rail,1550,6.79
+0,Bern,bus,1510,6.62
+0,Genève,bus,1293,5.67
+0,Bern,tram,1034,4.53
+0,Lausanne,bus,951,4.17
+0,Lausanne,rail,827,3.62
+0,Zürich,tram,787,3.45
+0,Luzern,rail,775,3.4
+0,St. Gallen,rail,766,3.36
+0,Genève,tram,759,3.33
+0,Basel,rail,666,2.92
+0,Basel,bus,647,2.84
+0,Genève,rail,569,2.49
+0,Lugano,bus,511,2.24
+0,Lugano,rail,458,2.01
+0,Zürich,bus,441,1.93
+1,Zürich,rail,634,12.84
+1,St. Gallen,bus,559,11.32
+1,Genève,bus,453,9.17
+1,Basel,tram,342,6.92
+1,Bern,rail,332,6.72
+1,Genève,tram,274,5.55
+1,Lausanne,bus,251,5.08
+1,Bern,bus,244,4.94
+1,Luzern,bus,243,4.92
+1,Genève,rail,233,4.72
+1,Zürich,tram,232,4.7
+1,Lausanne,rail,219,4.43
+1,St. Gallen,rail,192,3.89
+1,Bern,tram,177,3.58
+1,Basel,rail,158,3.2
+1,Basel,bus,135,2.73
+1,Zürich,bus,124,2.51
+1,Luzern,rail,71,1.44
+1,Lugano,rail,34,0.69
+1,Lugano,bus,32,0.65

@@ -1,0 +1,4 @@
+# Preserve the original line endings for the archived SHA-256 checksums.
+*.csv -text
+*.md -text
+*.json -text

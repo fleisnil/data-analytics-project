@@ -1,0 +1,5 @@
+table_name,row_count
+stations,24
+transport_observations,27758
+transport_weather_duckdb,27758
+weather_observations,2332

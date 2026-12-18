@@ -84,8 +84,8 @@ WEATHER_COLUMNS = [
 
 def _utc_text(series: pd.Series) -> pd.Series:
     """Convert timestamps to SQLite-friendly UTC text."""
-    dt = pd.to_datetime(series, utc=True, errors="coerce")
-    return dt.dt.strftime("%Y-%m-%d %H:%M:%S")
+    dt = pd.to_datetime(series, format="ISO8601", utc=True, errors="coerce")
+    return dt.dt.strftime("%Y-%m-%d %H:%M:%S.%f").str.removesuffix(".000000")
 
 
 def prepare_transport_for_sql(df: pd.DataFrame) -> pd.DataFrame:

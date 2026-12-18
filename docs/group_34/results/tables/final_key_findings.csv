@@ -1,0 +1,6 @@
+topic,finding,detail
+sample,27758 selected journey/stop observations,Weather match rate 95.06%
+delay_distribution,Mean estimated departure delay 0.594 min; median 0.2 min,Only 1.33% of observations are >=5 min
+operational_factors,Rank differences by transport mode and hub,Kruskal-Wallis epsilon^2=0.090; city epsilon^2=0.061
+weather,Strongest within-city weather correlation: precipitation_mm_10min (rho=0.136),Precipitation rho=0.136; p=0.000; wet-vs-dry p=0.715
+model,gradient_boosting_mae holdout MAE: 0.5757 min,"8.98% MAE improvement vs baseline; R2=-0.0723, baseline RMSE=1.5956, selected-model RMSE=1.5852"

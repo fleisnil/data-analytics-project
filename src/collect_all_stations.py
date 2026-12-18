@@ -279,6 +279,7 @@ def parse_stop_events(xml_content, station, collection_timestamp, batch_id):
     ]:
         df[column] = pd.to_datetime(
             df[column],
+            format="ISO8601",
             utc=True,
             errors="coerce",
         )

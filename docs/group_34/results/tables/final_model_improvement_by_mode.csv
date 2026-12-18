@@ -1,0 +1,4 @@
+transport_mode,observations,baseline_mae,best_model_mae,mae_improvement_pct,best_model_rmse,best_model_r2
+rail,1118,0.525,0.4401,16.171428571428578,1.63,-0.0397
+bus,1411,0.7099,0.6541,7.86026200873362,1.7089,-0.0826
+tram,583,0.6513,0.6458,0.844464916321196,1.1179,-0.1641

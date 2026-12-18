@@ -1,0 +1,4 @@
+transport_mode,observations,avg_delay_min,avg_temperature_c,avg_precipitation_mm_10min,avg_wind_speed_kmh
+bus,11979,0.566,8.83,0.023,6.12
+rail,9253,0.685,8.72,0.023,6.67
+tram,5156,0.492,8.8,0.023,6.76

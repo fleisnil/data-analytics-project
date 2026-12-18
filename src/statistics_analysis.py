@@ -59,6 +59,7 @@ def load_dataset(path: Path = DATASET_PATH) -> pd.DataFrame:
     )
     df["reference_timestamp"] = pd.to_datetime(
         df["reference_timestamp"],
+        format="ISO8601",
         utc=True,
         errors="coerce",
     )

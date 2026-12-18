@@ -1,0 +1,3 @@
+test,group_variable,n,statistic,degrees_of_freedom,p_value,cramers_v,min_expected_count,expected_counts_ge_5
+Chi-square,transport_mode,27758,51.635628,2,6.130076854264503e-12,0.04313,72.525758,True
+Chi-square,city,27758,260.145503,7,1.9159057482665482e-52,0.096809,13.796023,True

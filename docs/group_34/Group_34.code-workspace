@@ -1,0 +1,35 @@
+{
+  "folders": [
+    {
+      "name": "Swiss public transport delays",
+      "path": "../.."
+    }
+  ],
+  "settings": {
+    "workbench.startupEditor": "none",
+    "workbench.editor.enablePreview": false,
+    "editor.minimap.enabled": false,
+    "notebook.output.scrolling": false,
+    "notebook.stickyScroll.enabled": false,
+    "notebook.showCellStatusBar": "hidden",
+    "notebook.lineNumbers": "off",
+    "notebook.cellToolbarLocation": {
+      "default": "hidden"
+    },
+    "files.exclude": {
+      "**/.venv": true,
+      "**/__pycache__": true,
+      "**/.ruff_cache": true,
+      "**/.ipynb_checkpoints": true,
+      "**/.gitkeep": true,
+      "**/.workflow.lock": true
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-toolsai.jupyter"
+    ]
+  }
+}

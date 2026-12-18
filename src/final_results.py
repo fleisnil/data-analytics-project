@@ -253,7 +253,7 @@ def build_key_findings(
         {
             "topic": "delay_distribution",
             "finding": (
-                f"Mean predicted delay "
+                f"Mean estimated departure delay "
                 f"{float(eda_map['delay_mean_min']):.3f} min; "
                 f"median {float(eda_map['delay_median_min']):.1f} min"
             ),
@@ -265,7 +265,7 @@ def build_key_findings(
         {
             "topic": "operational_factors",
             "finding": (
-                "Transport mode shows the stronger group effect"
+                "Rank differences by transport mode and hub"
             ),
             "detail": (
                 f"Kruskal-Wallis epsilon^2="

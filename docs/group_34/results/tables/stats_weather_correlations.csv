@@ -1,0 +1,11 @@
+scope,weather_variable,n_city_weather_groups,spearman_rho,p_value,significant_0_05
+overall_city_weather_aggregate,temperature_c,1883,-0.0558,0.015363776271903891,True
+within_city_centered,temperature_c,1883,-0.0574,0.012684880343296227,True
+overall_city_weather_aggregate,precipitation_mm_10min,1883,0.0081,0.7269723124266781,False
+within_city_centered,precipitation_mm_10min,1883,0.1363,2.8825589698216807e-09,True
+overall_city_weather_aggregate,relative_humidity_pct,1883,-0.0833,0.0002974778409963792,True
+within_city_centered,relative_humidity_pct,1883,-0.0575,0.01261932506961595,True
+overall_city_weather_aggregate,wind_speed_kmh_10min,1883,0.1305,1.3270965402987215e-08,True
+within_city_centered,wind_speed_kmh_10min,1883,0.0585,0.011175334237691858,True
+overall_city_weather_aggregate,wind_gust_kmh,1883,0.1532,2.3211323628329655e-11,True
+within_city_centered,wind_gust_kmh,1883,0.0675,0.003392649628581284,True

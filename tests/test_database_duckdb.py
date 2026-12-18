@@ -25,6 +25,17 @@ class DuckDBDatabaseTest(unittest.TestCase):
                               "reference_timestamp":"2026-10-01T10:05:00Z","temperature_c":16.0,
                               "precipitation_mm_10min":0.0,"relative_humidity_pct":58.0,"wind_speed_kmh_10min":6.0,
                               "wind_gust_kmh":11.0,"station_pressure_hpa":970.0}])
+    def test_fractional_gap_and_cutoff(self):
+        transport = self.transport()
+        transport["collection_timestamp"] = ["2026-10-01T10:00:30Z", "2026-10-01T10:35:00.001Z"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.duckdb"
+            database_duckdb.create_database(transport, self.weather(), database_path=path)
+            with database_duckdb.duckdb.connect(str(path), read_only=True) as db:
+                gaps = db.sql("SELECT weather_time_gap_minutes FROM transport_weather_duckdb "
+                              "ORDER BY transport_id").fetchall()
+            self.assertEqual(gaps, [(10.5,), (None,)])
+
     def test_join(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"test.duckdb"

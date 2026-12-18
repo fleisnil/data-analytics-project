@@ -1,0 +1,21 @@
+city,transport_mode,observations,avg_predicted_delay_min,avg_temperature_c,avg_precipitation_mm_10min,avg_relative_humidity_pct,avg_wind_speed_kmh_10min
+Basel,bus,747,0.33,9.37,0.029,82.3,6.38
+Basel,rail,789,0.71,9.21,0.031,82.55,6.44
+Basel,tram,2062,0.57,9.3,0.026,82.56,6.13
+Bern,bus,1684,0.24,8.2,0.019,85.66,5.77
+Bern,rail,1805,0.46,8.12,0.021,85.64,6.1
+Bern,tram,1162,0.43,7.76,0.019,86.34,5.88
+Genève,bus,1662,0.99,9.42,0.024,82.48,8.05
+Genève,rail,765,0.76,9.66,0.025,82.18,8.84
+Genève,tram,992,0.51,9.43,0.027,82.72,8.13
+Lausanne,bus,1145,1.23,10.37,0.023,79.29,6.19
+Lausanne,rail,999,0.83,10.05,0.024,79.64,6.25
+Lugano,bus,511,0.22,11.92,0.018,75.45,4.61
+Lugano,rail,467,0.8,11.65,0.035,76.8,4.72
+Luzern,bus,2836,0.56,9.07,0.022,84.25,5.08
+Luzern,rail,809,0.54,8.81,0.024,84.26,5.25
+St. Gallen,bus,2870,0.37,7.46,0.026,84.43,6.13
+St. Gallen,rail,910,0.72,7.62,0.025,83.83,6.25
+Zürich,bus,524,0.64,8.12,0.019,84.8,7.67
+Zürich,rail,2709,0.76,8.07,0.017,84.32,7.58
+Zürich,tram,940,0.38,8.34,0.019,83.74,7.82

@@ -1,0 +1,21 @@
+city,transport_mode,observations,avg_delay_min,delayed_5min_share_pct
+Basel,bus,782,0.358,2.05
+Basel,rail,824,0.706,1.82
+Basel,tram,2178,0.572,0.78
+Bern,bus,1754,0.239,0.23
+Bern,rail,1882,0.461,0.74
+Bern,tram,1211,0.437,0.41
+Genève,bus,1746,0.981,2.69
+Genève,rail,802,0.757,1.62
+Genève,tram,1033,0.512,0.68
+Lausanne,bus,1202,1.239,6.82
+Lausanne,rail,1046,0.831,2.39
+Lugano,bus,543,0.25,0.92
+Lugano,rail,492,0.788,1.83
+Luzern,bus,2960,0.558,1.62
+Luzern,rail,846,0.541,0.24
+St. Gallen,bus,3020,0.37,0.83
+St. Gallen,rail,958,0.722,0.63
+Zürich,bus,565,0.634,1.06
+Zürich,rail,2895,0.756,0.62
+Zürich,tram,1019,0.373,0.59

@@ -1,0 +1,16 @@
+metric,value
+ojp_snapshot_files,293.0
+ojp_raw_rows,138454.0
+ojp_unique_journey_stops_raw,132544.0
+ojp_rows_with_realtime,104766.0
+ojp_rows_in_5_to_15_min_window,27867.0
+selected_unique_journey_stops,27758.0
+weather_raw_files,0.0
+weather_snapshot_files,292.0
+weather_unique_10min_measurements,2332.0
+joined_rows_total,27758.0
+weather_matched_rows,26388.0
+weather_unmatched_rows,1370.0
+weather_match_rate_pct,95.06
+median_weather_gap_minutes,15.17
+max_weather_gap_minutes,29.7
